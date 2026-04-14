@@ -2,298 +2,86 @@
 
 **End-to-End Testing Automation Framework with Screenshot Verification**
 
-一个完整的端到端测试自动化框架，支持Playwright自动化、截图验证、数据链路检查和测试报告生成。
+**端到端测试自动化框架，支持截图验证**
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Playwright](https://img.shields.io/badge/Playwright-1.40+-green.svg)](https://playwright.dev)
+[![智午研究院](https://img.shields.io/badge/作者-智午研究院-blue.svg)](https://github.com/zhiwu-research)
 
 ---
 
-## Features | 特性
+## 📖 Documentation | 文档
 
-### 🎯 Core Capabilities | 核心能力
+This repository provides comprehensive bilingual documentation.
 
-- **Automated Testing**: Playwright-powered browser automation
-- **Screenshot Verification**: Capture and analyze every test step
-- **Data Validation**: Database + API + Frontend triple-layer verification
-- **Bug Tracking**: Systematic bug discovery and resolution workflow
-- **Report Generation**: Comprehensive test reports with evidence
+本仓库提供完整的中英文文档。
 
-### 📋 Testing Process | 测试流程
+### 📚 Documents | 文档列表
 
-1. **Preparation**: Define test scope, environment, and test data
-2. **Execution**: Run automated tests with screenshot capture
-3. **Analysis**: Review screenshots, identify bugs, validate data
-4. **Resolution**: Fix issues, re-test, update reports
+| Language | File | Description |
+|----------|------|-------------|
+| **English** | [README_EN.md](README_EN.md) | Complete English documentation |
+| **中文** | [README_CN.md](README_CN.md) | 完整中文文档 |
+| **Main** | [README.md](README.md) | Quick reference guide |
 
 ---
 
-## Quick Start | 快速开始
-
-### Installation | 安装
+## 🚀 Quick Start | 快速开始
 
 ```bash
-npm install -D playwright
-npx playwright install chromium
-```
+# Clone | 克隆
+git clone https://github.com/zhiwu-research/playwright-e2e-testing-skill.git
 
-### Basic Usage | 基本使用
+# Install | 安装
+npm install
 
-```javascript
-import { chromium } from 'playwright';
-
-const browser = await chromium.launch({ headless: true });
-const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
-
-await page.goto('http://localhost:3000');
-await page.screenshot({ path: 'test-screenshot.png', fullPage: true });
+# Run | 运行
+npm test
 ```
 
 ---
 
-## Selector Guide | 选择器指南
+## 🎯 Features | 特性
 
-### Common Selectors | 常用选择器
-
-| Element Type | Selector Pattern |
-|--------------|------------------|
-| Input Field | `input[placeholder="xxx"]` |
-| Button | `button:has-text("xxx")` |
-| Tab (Ant Design) | `.ant-tabs-tab` |
-| Card (Ant Design) | `.ant-card` |
-| Hoverable Card | `.ant-card-hoverable` |
-
-### Best Practices | 最佳实践
-
-```javascript
-// ✅ Good: Flexible placeholder selector
-await page.fill('input[placeholder="Username"]', 'testuser');
-
-// ❌ Avoid: Fragile ID selector
-await page.fill('input#username', 'testuser');
-```
+- ✅ **Playwright Automation** | Playwright自动化
+- ✅ **Screenshot Verification** | 截图验证
+- ✅ **Triple-Layer Validation** | 三层验证
+- ✅ **Bug Tracking** | Bug追踪
+- ✅ **Report Generation** | 报告生成
 
 ---
 
-## Screenshot Naming Convention | 截图命名规范
+## 📦 Package Contents | 包含内容
 
-| Prefix | Purpose | Example |
-|--------|---------|---------|
-| `STEP-XX` | Process steps | `STEP-01-login.png` |
-| `FLOW-XX` | Feature flows | `FLOW-02-checkout.png` |
-| `VERIFY-XX` | Validation shots | `VERIFY-03-data.png` |
-| `FINAL-XX` | Final states | `FINAL-04-complete.png` |
-| `DEBUG-XX` | Debugging shots | `DEBUG-05-error.png` |
-
----
-
-## Data Validation | 数据验证
-
-### Triple-Layer Verification | 三层验证法
-
-```javascript
-// 1. Database Check
-// $ sqlite3 db.sqlite "SELECT COUNT(*) FROM users;"
-
-// 2. API Response Check
-const response = await fetch('/api/users');
-const data = await response.json();
-console.log('API returned:', data.length, 'items');
-
-// 3. Frontend Display Check
-const elements = await page.$$('.user-card');
-console.log('Frontend displays:', elements.length, 'cards');
-```
+| File | Size | Description |
+|------|------|-------------|
+| README_EN.md | 9.4KB | English documentation |
+| README_CN.md | 9.0KB | 中文文档 |
+| SKILL.md | 6KB | Testing methodology |
+| scripts/e2e-template.mjs | 5KB | Test template |
+| references/example-e2e-test.md | 6KB | Real-world example |
+| LICENSE | 1KB | MIT License |
 
 ---
 
-## Bug Discovery Methodology | Bug发现方法论
+## 🏢 About | 关于
 
-### Step-by-Step Analysis | 分步分析
-
-1. **Review Screenshots**: Examine every screenshot carefully
-2. **Compare Expectations**: Compare with expected functionality
-3. **Check Data Flow**: Verify database → API → frontend chain
-4. **Review Logs**: Check API responses and error messages
-5. **Document Findings**: Record issues with evidence
-
-### Bug Priority Levels | Bug优先级
-
-| Level | Impact | Action |
-|-------|--------|--------|
-| P0 | Critical | Fix immediately |
-| P1 | High | Fix within current sprint |
-| P2 | Medium | Plan for next sprint |
-| P3 | Low | Backlog |
+**Author**: 智午研究院 (Zhiwu Research Institute)
+**Year**: 2026
+**License**: MIT
 
 ---
 
-## Test Report Template | 测试报告模板
+## 📬 Links | 链接
 
-### Test Summary | 测试概要
-
-```markdown
-## Test Information
-- **Date**: YYYY-MM-DD
-- **Tester**: [Name/Bot]
-- **Type**: E2E Complete Flow
-- **Environment**: Local/Production
-
-## Test Results
-
-| Feature | Status | Verification |
-|---------|--------|--------------|
-| Feature 1 | ✅ | Screenshot + Data |
-| Feature 2 | ⚠️ | Bug Found |
-
-## Bug List
-
-| # | Bug | Priority | Status |
-|---|-----|----------|--------|
-| 1 | Description | P0 | ✅ Fixed |
-
-## Screenshots
-
-| File | Description | Status |
-|------|-------------|--------|
-| TEST-01 | Login page | ✅ |
-```
+- **GitHub**: https://github.com/zhiwu-research/playwright-e2e-testing-skill
+- **Issues**: https://github.com/zhiwu-research/playwright-e2e-testing-skill/issues
+- **Playwright**: https://playwright.dev
 
 ---
 
-## Common Patterns | 常见模式
+**Built with ❤️ by Zhiwu Research Institute**
 
-### User Authentication Flow | 用户认证流程
+**如果这个项目对你有帮助，请给一个 Star ⭐**
 
-```javascript
-// Registration
-await page.goto('/register');
-await page.fill('input[placeholder="Username"]', username);
-await page.fill('input[placeholder="Email"]', email);
-await page.fill('input[placeholder="Password"]', password);
-await page.click('button:has-text("Register")');
-
-// Login
-await page.goto('/login');
-await page.fill('input[placeholder="Email"]', email);
-await page.fill('input[placeholder="Password"]', password);
-await page.click('button:has-text("Login")');
-```
-
-### Tab Switching | Tab切换
-
-```javascript
-const tabs = await page.$$('.ant-tabs-tab');
-for (const tab of tabs) {
-  await tab.click();
-  await page.waitForTimeout(2000);
-  await page.screenshot({ path: 'tab-screenshot.png' });
-}
-```
-
-### Form Submission | 表单提交
-
-```javascript
-// Fill form
-await page.fill('#field1', 'value1');
-await page.fill('#field2', 'value2');
-
-// Submit
-await page.click('button[type="submit"]');
-
-// Wait for response
-await page.waitForTimeout(3000);
-
-// Verify
-await page.screenshot({ path: 'form-result.png' });
-```
-
----
-
-## Troubleshooting | 问题排查
-
-### Issue: Element Not Found | 元素未找到
-
-```javascript
-// Solution: Use flexible selectors
-// ❌ await page.$('#specific-id')
-// ✅ await page.$('input[placeholder*="keyword"]')
-```
-
-### Issue: Tab Content Not Updating | Tab内容未更新
-
-```javascript
-// Solution: Add proper wait time
-await tab.click();
-await page.waitForTimeout(3000); // Wait for content to load
-```
-
-### Issue: Screenshots Look Identical | 截图相同
-
-```javascript
-// Solution: Verify tab actually switched
-const activeTab = await page.$('.ant-tabs-tab-active');
-const text = await activeTab.textContent();
-console.log('Active tab:', text);
-```
-
----
-
-## Best Practices | 最佳实践
-
-### ✅ Do | 应该
-
-- Use layered testing: basic pages → complete flows
-- Fix bugs immediately and re-test
-- Verify with database queries
-- Review every screenshot carefully
-- Document experiences and solutions
-
-### ❌ Don't | 不应该
-
-- Don't only generate screenshots without reviewing
-- Don't skip data verification
-- Don't ignore wait times
-- Don't use fragile selectors
-
----
-
-## Scripts | 脚本
-
-### Template Script | 模板脚本
-
-See `scripts/e2e-template.mjs` for a complete testing template.
-
-### Usage | 使用方法
-
-```bash
-node scripts/e2e-template.mjs
-```
-
----
-
-## Examples | 示例案例
-
-See `references/example-e2e-test.md` for real-world testing examples including:
-- 36 test screenshots
-- 5 testing rounds
-- 4 bug fixes
-- Complete data chain verification
-
----
-
-## Contributing | 贡献
-
-Contributions welcome! Please read our contributing guidelines before submitting PRs.
-
----
-
-## License | 许可证
-
-MIT License
-
----
-
-## Author | 作者
-
-Created by AI Testing Agent
-
-**Version**: 1.0.0  
-**Last Updated**: 2024
+**Star ⭐ if this helps you!**
