@@ -1,0 +1,40 @@
+{
+  "name": "@zhiwu-research/playwright-e2e-testing-skill",
+  "version": "1.0.0",
+  "description": "End-to-End Testing Automation Framework with Playwright - 端到端测试自动化框架",
+  "main": "scripts/e2e-template.mjs",
+  "scripts": {
+    "test": "node scripts/e2e-template.mjs",
+    "test:example": "node scripts/e2e-template.mjs"
+  },
+  "keywords": [
+    "playwright",
+    "e2e-testing",
+    "end-to-end",
+    "test-automation",
+    "screenshot-testing",
+    "browser-automation",
+    "testing-framework",
+    "zhiwu-research"
+  ],
+  "author": "智午研究院 (Zhiwu Research Institute)",
+  "license": "MIT",
+  "copyright": "Copyright (c) 2026 智午研究院",
+  "devDependencies": {
+    "playwright": "^1.40.0"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zhiwu-research/playwright-e2e-testing-skill.git"
+  },
+  "bugs": {
+    "url": "https://github.com/zhiwu-research/playwright-e2e-testing-skill/issues"
+  },
+  "homepage": "https://github.com/zhiwu-research/playwright-e2e-testing-skill#readme",
+  "publishConfig": {
+    "access": "public"
+  }
+}
